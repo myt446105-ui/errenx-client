@@ -140,7 +140,7 @@ public class ErrenxScreen extends Screen {
     }
 
     private boolean click() {
-        client.getSoundManager().play(PositionedSoundInstance.ui(SoundEvents.UI_BUTTON_CLICK, 1.0f));
+        client.getSoundManager().play(PositionedSoundInstance.ui(SoundEvents.UI_BUTTON_CLICK.value(), 1.0f));
         return true;
     }
 
