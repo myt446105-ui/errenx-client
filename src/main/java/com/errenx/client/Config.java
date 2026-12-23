@@ -1,0 +1,59 @@
+package com.errenx.client;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import net.fabricmc.loader.api.FabricLoader;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class Config {
+    public boolean cape = true;
+    public boolean wings = true;
+    public boolean halo = true;
+    public boolean hat = false;
+    public boolean trail = false;
+    public boolean fullbright = false;
+    public boolean crosshair = true;
+    public boolean hitParticles = true;
+    public boolean blockOutline = true;
+    public boolean noHurtCam = false;
+    public boolean lowFire = true;
+    public boolean watermark = true;
+    public int theme = 0;
+
+    public static final String[] THEME_NAMES = {"Purple", "Crimson", "Ice", "Emerald", "Gold"};
+    private static final int[][] THEMES = {
+        {0x9B4DFF, 0x3A0CA3}, {0xFF2E4C, 0x5C0011}, {0x7DF9FF, 0x1565C0},
+        {0x3CFF9B, 0x00593A}, {0xFFD54A, 0x9A5B00}
+    };
+
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+    private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("errenx.json");
+
+    public static int lightOf(int i) { return THEMES[i][0]; }
+    public static int darkOf(int i) { return THEMES[i][1]; }
+    public int light() { return THEMES[Math.floorMod(theme, THEMES.length)][0]; }
+    public int dark() { return THEMES[Math.floorMod(theme, THEMES.length)][1]; }
+
+    public static Config load() {
+        try {
+            if (Files.exists(FILE)) {
+                Config c = GSON.fromJson(Files.readString(FILE), Config.class);
+                if (c != null) return c;
+            }
+        } catch (IOException | RuntimeException e) {
+            ErrenxClient.LOGGER.warn("Could not read config, using defaults", e);
+        }
+        return new Config();
+    }
+
+    public void save() {
+        try {
+            Files.writeString(FILE, GSON.toJson(this));
+        } catch (IOException e) {
+            ErrenxClient.LOGGER.warn("Could not save config", e);
+        }
+    }
+}

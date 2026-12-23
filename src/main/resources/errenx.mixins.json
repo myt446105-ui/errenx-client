@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "com.errenx.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "GameRendererMixin",
+    "InGameHudMixin",
+    "InGameOverlayRendererMixin",
+    "LightmapTextureManagerMixin",
+    "SimpleOptionMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}
