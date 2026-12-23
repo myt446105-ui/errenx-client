@@ -15,8 +15,8 @@ import java.util.function.BooleanSupplier;
 
 /** Custom-drawn menu: tabs on the left, switch cards on the right. */
 public class ErrenxScreen extends Screen {
-    private static final int W = 340, H = 200, SIDE = 90, CARD_W = 115, CARD_H = 30;
-    private static final String[] TABS = {"Cosmetics", "Visuals", "Colors"};
+    private static final int W = 340, H = 200, SIDE = 90, CARD_W = 115, CARD_H = 23;
+    private static final String[] TABS = {"Cosmetics", "Visuals", "PvP", "Colors"};
     private static int tab; // remembered between openings
 
     private record Option(String name, BooleanSupplier get, Runnable flip) {}
@@ -34,8 +34,13 @@ public class ErrenxScreen extends Screen {
         if (tab == 0) {
             list.add(new Option("Cape", () -> c.cape, () -> c.cape = !c.cape));
             list.add(new Option("Wings", () -> c.wings, () -> c.wings = !c.wings));
+            list.add(new Option(Config.WING_STYLES[Math.floorMod(c.wingStyle, Config.WING_STYLES.length)],
+                    () -> c.wings, () -> c.wingStyle = Math.floorMod(c.wingStyle + 1, Config.WING_STYLES.length)));
+            list.add(new Option("Dark Angel", () -> c.darkAngel, () -> c.darkAngel = !c.darkAngel));
             list.add(new Option("Halo", () -> c.halo, () -> c.halo = !c.halo));
+            list.add(new Option("Horns", () -> c.horns, () -> c.horns = !c.horns));
             list.add(new Option("Cone Hat", () -> c.hat, () -> c.hat = !c.hat));
+            list.add(new Option("Orbs", () -> c.orbs, () -> c.orbs = !c.orbs));
             list.add(new Option("Trail", () -> c.trail, () -> c.trail = !c.trail));
         } else if (tab == 1) {
             list.add(new Option("Fullbright", () -> c.fullbright, () -> c.fullbright = !c.fullbright));
@@ -45,6 +50,17 @@ public class ErrenxScreen extends Screen {
             list.add(new Option("No Hurt Shake", () -> c.noHurtCam, () -> c.noHurtCam = !c.noHurtCam));
             list.add(new Option("Low Fire", () -> c.lowFire, () -> c.lowFire = !c.lowFire));
             list.add(new Option("Watermark", () -> c.watermark, () -> c.watermark = !c.watermark));
+        } else if (tab == 2) {
+            list.add(new Option("Keystrokes", () -> c.keystrokes, () -> c.keystrokes = !c.keystrokes));
+            list.add(new Option("CPS", () -> c.cps, () -> c.cps = !c.cps));
+            list.add(new Option("FPS", () -> c.fps, () -> c.fps = !c.fps));
+            list.add(new Option("Ping", () -> c.ping, () -> c.ping = !c.ping));
+            list.add(new Option("Armor HUD", () -> c.armor, () -> c.armor = !c.armor));
+            list.add(new Option("Potion Timers", () -> c.potions, () -> c.potions = !c.potions));
+            list.add(new Option("Coordinates", () -> c.coords, () -> c.coords = !c.coords));
+            list.add(new Option("Combo", () -> c.combo, () -> c.combo = !c.combo));
+            list.add(new Option("Reach Info", () -> c.reach, () -> c.reach = !c.reach));
+            list.add(new Option("Toggle Sprint", () -> c.toggleSprint, () -> c.toggleSprint = !c.toggleSprint));
         }
         return list;
     }
@@ -52,7 +68,7 @@ public class ErrenxScreen extends Screen {
     private int left() { return (width - W) / 2; }
     private int top() { return (height - H) / 2; }
     private int cardX(int i) { return left() + SIDE + 8 + (i % 2) * (CARD_W + 6); }
-    private int cardY(int i) { return top() + 34 + (i / 2) * (CARD_H + 6); }
+    private int cardY(int i) { return top() + 34 + (i / 2) * (CARD_H + 4); }
     private int swatchY(int i) { return top() + 34 + i * 31; }
 
     private static boolean inside(double mx, double my, int x, int y, int w, int h) {
@@ -90,14 +106,14 @@ public class ErrenxScreen extends Screen {
             boolean hover = inside(mouseX, mouseY, cx, cy, CARD_W, CARD_H);
             context.fill(cx, cy, cx + CARD_W, cy + CARD_H, hover ? 0xFF282836 : 0xFF1C1C27);
             if (on) context.drawStrokedRectangle(cx, cy, CARD_W, CARD_H, accent);
-            context.drawTextWithShadow(textRenderer, o.name(), cx + 7, cy + 11, on ? 0xFFFFFFFF : 0xFF9A9AA8);
-            int sx = cx + CARD_W - 27, sy = cy + 10;
+            context.drawTextWithShadow(textRenderer, o.name(), cx + 7, cy + 8, on ? 0xFFFFFFFF : 0xFF9A9AA8);
+            int sx = cx + CARD_W - 27, sy = cy + 7;
             context.fill(sx, sy, sx + 20, sy + 10, on ? accent : 0xFF45454F);
             int knob = on ? sx + 11 : sx + 1;
             context.fill(knob, sy + 1, knob + 8, sy + 9, 0xFFFFFFFF);
         }
 
-        if (tab == 2) {
+        if (tab == 3) {
             for (int i = 0; i < Config.THEME_NAMES.length; i++) {
                 int cx = cardX(0), cy = swatchY(i);
                 boolean selected = Math.floorMod(c.theme, Config.THEME_NAMES.length) == i;
@@ -128,7 +144,7 @@ public class ErrenxScreen extends Screen {
                 return click();
             }
         }
-        if (tab == 2) {
+        if (tab == 3) {
             for (int i = 0; i < Config.THEME_NAMES.length; i++) {
                 if (inside(mouseX, mouseY, cardX(0), swatchY(i), 236, 26)) {
                     ErrenxClient.config.theme = i;

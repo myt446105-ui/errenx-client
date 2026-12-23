@@ -48,15 +48,11 @@ public class ErrenxClient implements ClientModInitializer {
             }
         });
 
-        HudElementRegistry.addLast(Identifier.of("errenx", "watermark"), (draw, tickCounter) -> {
-            MinecraftClient mc = MinecraftClient.getInstance();
-            if (config.watermark && !mc.options.hudHidden) {
-                draw.drawTextWithShadow(mc.textRenderer, "Errenx Client", 4, 4, 0xFF000000 | config.light());
-            }
-        });
+        HudElementRegistry.addLast(Identifier.of("errenx", "hud"), (draw, tickCounter) -> PvpHud.render(draw));
 
         // Purely visual: extra particles on your screen when you hit something.
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hit) -> {
+            if (world.isClient() && !player.isSpectator()) PvpHud.onHit(entity);
             if (world.isClient() && config.hitParticles && !player.isSpectator()) {
                 for (int i = 0; i < 12; i++) {
                     world.addParticleClient(ParticleTypes.ENCHANTED_HIT,
@@ -79,6 +75,7 @@ public class ErrenxClient implements ClientModInitializer {
     }
 
     private void tick(MinecraftClient mc) {
+        PvpHud.tick(mc);
         while (menuKey.wasPressed()) {
             if (mc.currentScreen == null) mc.setScreen(new ErrenxScreen(menuKey));
         }

@@ -21,7 +21,23 @@ public class Config {
     public boolean noHurtCam = false;
     public boolean lowFire = true;
     public boolean watermark = true;
+    public boolean darkAngel = true;
+    public boolean horns = false;
+    public boolean orbs = false;
+    public int wingStyle = 0;
+    public boolean keystrokes = true;
+    public boolean cps = true;
+    public boolean fps = true;
+    public boolean ping = true;
+    public boolean armor = true;
+    public boolean potions = true;
+    public boolean coords = false;
+    public boolean combo = true;
+    public boolean reach = false;
+    public boolean toggleSprint = false;
     public int theme = 0;
+
+    public static final String[] WING_STYLES = {"Black+White", "White", "Black", "Theme"};
 
     public static final String[] THEME_NAMES = {"Purple", "Crimson", "Ice", "Emerald", "Gold"};
     private static final int[][] THEMES = {
