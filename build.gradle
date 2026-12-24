@@ -2,7 +2,7 @@ plugins {
     id 'fabric-loom' version '1.14-SNAPSHOT'
 }
 
-version = '1.3.0'
+version = '1.4.0'
 group = 'com.errenx'
 base { archivesName = 'errenx-client' }
 
@@ -16,4 +16,11 @@ dependencies {
 tasks.withType(JavaCompile).configureEach {
     options.release = 21
     options.encoding = 'UTF-8'
+}
+
+// Put the three resource packs inside the mod jar.
+processResources {
+    from('resourcepack') { into 'resourcepacks/purple' }
+    from('resourcepack-crimson') { into 'resourcepacks/crimson' }
+    from('resourcepack-ice') { into 'resourcepacks/ice' }
 }

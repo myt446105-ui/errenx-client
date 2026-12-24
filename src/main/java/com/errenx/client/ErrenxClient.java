@@ -7,6 +7,9 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
+import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.render.RenderLayers;
@@ -15,6 +18,7 @@ import net.minecraft.client.render.entity.PlayerEntityRenderer;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.entity.EntityType;
 import net.minecraft.particle.ParticleTypes;
+import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
@@ -32,6 +36,13 @@ public class ErrenxClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         config = Config.load();
+        FabricLoader.getInstance().getModContainer("errenx").ifPresent(mod -> {
+            for (String[] pack : new String[][]{{"purple", "Errenx CPvP (purple)"},
+                    {"crimson", "Errenx Crimson"}, {"ice", "Errenx Ice"}}) {
+                ResourceLoader.registerBuiltinPack(Identifier.of("errenx", pack[0]), mod,
+                        Text.literal(pack[1]), PackActivationType.NORMAL);
+            }
+        });
         AutoBuilder.register();
 
         KeyBinding.Category category = KeyBinding.Category.create(Identifier.of("errenx", "main"));
