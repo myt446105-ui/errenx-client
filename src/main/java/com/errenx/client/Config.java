@@ -38,6 +38,10 @@ public class Config {
     public boolean lowHands = true;
     public boolean lessExplosions = true;
     public boolean itemCounter = true;
+    public boolean speed = false;
+    public boolean clock = false;
+    /** Saved HUD module offsets, by module name. */
+    public java.util.Map<String, int[]> hud = new java.util.HashMap<>();
     public int theme = 0;
 
     public static final String[] WING_STYLES = {"Black+White", "White", "Black", "Theme"};

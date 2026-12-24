@@ -16,11 +16,14 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import org.lwjgl.glfw.GLFW;
 
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayDeque;
 import java.util.Locale;
 
 /** Information-only PvP modules. Nothing here aims, clicks or fights for you. */
 public final class PvpHud {
+    private static final DateTimeFormatter CLOCK = DateTimeFormatter.ofPattern("HH:mm");
     private static final ArrayDeque<Long> LEFT = new ArrayDeque<>();
     private static final ArrayDeque<Long> RIGHT = new ArrayDeque<>();
     private static boolean leftDown, rightDown, forcedSprint;
@@ -29,6 +32,58 @@ public final class PvpHud {
     private static double lastReach;
 
     private PvpHud() {}
+
+    /** Each movable block of the HUD. */
+    public enum Module {
+        INFO("Info"), KEYS("Keystrokes"), ARMOR("Armor"), POTIONS("Potions"), COUNTER("CPvP counter");
+
+        public final String label;
+
+        Module(String label) {
+            this.label = label;
+        }
+    }
+
+    private static int[] home(Module module, int width, int height) {
+        return switch (module) {
+            case INFO -> new int[]{2, 2, 130, 130};
+            case KEYS -> new int[]{4, 136, 64, 86};
+            case ARMOR -> new int[]{width - 52, height - 112, 50, 90};
+            case POTIONS -> new int[]{width - 124, 56, 122, 60};
+            case COUNTER -> new int[]{width / 2 + 96, height - 32, 116, 30};
+        };
+    }
+
+    private static int[] saved(Module module) {
+        int[] offset = ErrenxClient.config.hud.get(module.name());
+        return offset != null && offset.length == 2 ? offset : new int[]{0, 0};
+    }
+
+    /** x, y, width, height of a module, kept inside the screen. */
+    public static int[] bounds(Module module, int width, int height) {
+        int[] b = home(module, width, height);
+        int[] o = saved(module);
+        b[0] = MathHelper.clamp(b[0] + o[0], 0, Math.max(0, width - b[2]));
+        b[1] = MathHelper.clamp(b[1] + o[1], 0, Math.max(0, height - b[3]));
+        return b;
+    }
+
+    public static void move(Module module, int x, int y, int width, int height) {
+        int[] b = home(module, width, height);
+        int nx = MathHelper.clamp(x, 0, Math.max(0, width - b[2]));
+        int ny = MathHelper.clamp(y, 0, Math.max(0, height - b[3]));
+        ErrenxClient.config.hud.put(module.name(), new int[]{nx - b[0], ny - b[1]});
+    }
+
+    private static void placed(DrawContext draw, Module module, Runnable content) {
+        int width = draw.getScaledWindowWidth(), height = draw.getScaledWindowHeight();
+        int[] home = home(module, width, height);
+        int[] now = bounds(module, width, height);
+        draw.getMatrices().pushMatrix();
+        draw.getMatrices().translate((float) (now[0] - home[0]), (float) (now[1] - home[1]));
+        content.run();
+        draw.getMatrices().popMatrix();
+    }
 
     public static void onHit(Entity target) {
         MinecraftClient mc = MinecraftClient.getInstance();
@@ -61,6 +116,14 @@ public final class PvpHud {
         Config c = ErrenxClient.config;
         countClicks(mc);
 
+        placed(draw, Module.INFO, () -> info(draw, mc, c));
+        if (c.keystrokes) placed(draw, Module.KEYS, () -> keystrokes(draw, mc, 4, 136));
+        if (c.armor) placed(draw, Module.ARMOR, () -> armor(draw, mc));
+        if (c.itemCounter) placed(draw, Module.COUNTER, () -> counter(draw, mc));
+        if (c.potions) placed(draw, Module.POTIONS, () -> potions(draw, mc));
+    }
+
+    private static void info(DrawContext draw, MinecraftClient mc, Config c) {
         int y = 4;
         if (c.watermark) y = line(draw, mc, "Errenx Client", y, 0xFF000000 | c.light());
         if (c.fps) y = line(draw, mc, "FPS " + mc.getCurrentFps(), y, -1);
@@ -77,11 +140,12 @@ public final class PvpHud {
         if (c.reach && System.currentTimeMillis() - lastHit < 3000) {
             y = line(draw, mc, "Reach " + String.format(Locale.ROOT, "%.2f", lastReach), y, -1);
         }
-        if (c.toggleSprint) y = line(draw, mc, "Sprint: toggled", y, 0xFF9A9AA8);
-        if (c.keystrokes) keystrokes(draw, mc, 4, y + 4);
-        if (c.armor) armor(draw, mc);
-        if (c.itemCounter) counter(draw, mc);
-        if (c.potions) potions(draw, mc);
+        if (c.speed) {
+            double dx = mc.player.getX() - mc.player.lastX, dz = mc.player.getZ() - mc.player.lastZ;
+            y = line(draw, mc, String.format(Locale.ROOT, "Speed %.1f b/s", Math.sqrt(dx * dx + dz * dz) * 20), y, -1);
+        }
+        if (c.clock) y = line(draw, mc, "Time " + LocalTime.now().format(CLOCK), y, -1);
+        if (c.toggleSprint) line(draw, mc, "Sprint: toggled", y, 0xFF9A9AA8);
     }
 
     private static void countClicks(MinecraftClient mc) {

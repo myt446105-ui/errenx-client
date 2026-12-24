@@ -63,3 +63,26 @@ icon.paste(Image.open(f'{root}/assets/minecraft/textures/item/end_crystal.png').
 save(icon, 'pack.png')
 open(f'{root}/pack.mcmeta', 'w').write(json.dumps({"pack": {"description": "Errenx CPvP pack",
      "min_format": [75, 0], "max_format": [75, 0]}}, indent=2))
+
+# ---- colour variants: same shapes, one hue each ----
+import colorsys, shutil
+for name, hue, label in [('crimson', 0.98, 'Errenx Crimson pack'), ('ice', 0.54, 'Errenx Ice pack')]:
+    out = f'resourcepack-{name}'
+    shutil.rmtree(out, ignore_errors=True)
+    shutil.copytree(root, out)
+    for folder, _, files in os.walk(out):
+        for file in files:
+            if not file.endswith('.png'): continue
+            img = Image.open(os.path.join(folder, file)).convert('RGBA')
+            px = img.load()
+            for x in range(img.width):
+                for y in range(img.height):
+                    r, g, b, a = px[x, y]
+                    h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+                    if a and s > 0.12:
+                        r, g, b = (int(c * 255) for c in colorsys.hsv_to_rgb(hue, s, v))
+                        px[x, y] = (r, g, b, a)
+            img.save(os.path.join(folder, file))
+    meta = json.load(open(f'{out}/pack.mcmeta'))
+    meta['pack']['description'] = label
+    open(f'{out}/pack.mcmeta', 'w').write(json.dumps(meta, indent=2))

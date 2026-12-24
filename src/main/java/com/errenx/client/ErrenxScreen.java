@@ -15,7 +15,7 @@ import java.util.function.BooleanSupplier;
 
 /** Custom-drawn menu: tabs on the left, switch cards on the right. */
 public class ErrenxScreen extends Screen {
-    private static final int W = 340, H = 200, SIDE = 90, CARD_W = 115, CARD_H = 23;
+    private static final int W = 340, H = 222, SIDE = 90, CARD_W = 115, CARD_H = 23;
     private static final String[] TABS = {"Cosmetics", "Visuals", "PvP", "Colors"};
     private static int tab; // remembered between openings
 
@@ -64,6 +64,8 @@ public class ErrenxScreen extends Screen {
             list.add(new Option("Combo", () -> c.combo, () -> c.combo = !c.combo));
             list.add(new Option("Reach Info", () -> c.reach, () -> c.reach = !c.reach));
             list.add(new Option("Toggle Sprint", () -> c.toggleSprint, () -> c.toggleSprint = !c.toggleSprint));
+            list.add(new Option("Speed", () -> c.speed, () -> c.speed = !c.speed));
+            list.add(new Option("Clock", () -> c.clock, () -> c.clock = !c.clock));
         }
         return list;
     }
@@ -98,6 +100,10 @@ public class ErrenxScreen extends Screen {
             if (i == tab) context.fill(x, ty, x + 3, ty + 20, accent);
             context.drawTextWithShadow(textRenderer, TABS[i], x + 12, ty + 6, i == tab ? 0xFFFFFFFF : 0xFFA0A0AE);
         }
+
+        boolean editHover = inside(mouseX, mouseY, x + 8, y + H - 28, SIDE - 16, 20);
+        context.fill(x + 8, y + H - 28, x + SIDE - 8, y + H - 8, editHover ? accent : 0xFF282836);
+        context.drawCenteredTextWithShadow(textRenderer, "Edit HUD", x + SIDE / 2, y + H - 22, 0xFFFFFFFF);
 
         context.drawTextWithShadow(textRenderer, TABS[tab], x + SIDE + 8, y + 16, 0xFFFFFFFF);
 
@@ -139,6 +145,11 @@ public class ErrenxScreen extends Screen {
                 tab = i;
                 return click();
             }
+        }
+        if (inside(mouseX, mouseY, left() + 8, top() + H - 28, SIDE - 16, 20)) {
+            click();
+            client.setScreen(new HudEditorScreen());
+            return true;
         }
         List<Option> options = options();
         for (int i = 0; i < options.size(); i++) {
