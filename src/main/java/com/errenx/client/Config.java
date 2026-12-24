@@ -35,6 +35,9 @@ public class Config {
     public boolean combo = true;
     public boolean reach = false;
     public boolean toggleSprint = false;
+    public boolean lowHands = true;
+    public boolean lessExplosions = true;
+    public boolean itemCounter = true;
     public int theme = 0;
 
     public static final String[] WING_STYLES = {"Black+White", "White", "Black", "Theme"};

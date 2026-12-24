@@ -7,6 +7,9 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.item.Item;
+import net.minecraft.item.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.MathHelper;
@@ -77,6 +80,7 @@ public final class PvpHud {
         if (c.toggleSprint) y = line(draw, mc, "Sprint: toggled", y, 0xFF9A9AA8);
         if (c.keystrokes) keystrokes(draw, mc, 4, y + 4);
         if (c.armor) armor(draw, mc);
+        if (c.itemCounter) counter(draw, mc);
         if (c.potions) potions(draw, mc);
     }
 
@@ -138,6 +142,26 @@ public final class PvpHud {
                 draw.drawTextWithShadow(mc.textRenderer, text, x - 3 - mc.textRenderer.getWidth(text), y + 4, color);
             }
             y += 18;
+        }
+    }
+
+    /** How many crystal PvP supplies you carry. */
+    private static void counter(DrawContext draw, MinecraftClient mc) {
+        Item[] items = {Items.TOTEM_OF_UNDYING, Items.END_CRYSTAL, Items.OBSIDIAN,
+                Items.ENCHANTED_GOLDEN_APPLE, Items.GOLDEN_APPLE, Items.ENDER_PEARL};
+        int x = draw.getScaledWindowWidth() / 2 + 98;
+        int y = draw.getScaledWindowHeight() - 20;
+        PlayerInventory inventory = mc.player.getInventory();
+        for (Item item : items) {
+            int count = 0;
+            for (int i = 0; i < inventory.size(); i++) {
+                ItemStack stack = inventory.getStack(i);
+                if (stack.isOf(item)) count += stack.getCount();
+            }
+            if (count == 0) continue;
+            draw.drawItem(new ItemStack(item), x, y);
+            draw.drawCenteredTextWithShadow(mc.textRenderer, Integer.toString(count), x + 8, y - 9, -1);
+            x += 19;
         }
     }
 

@@ -15,7 +15,9 @@ jobs:
         with:
           gradle-version: 9.2.1
       - run: gradle build
+      - name: Zip the resource pack
+        run: cd resourcepack && zip -r ../Errenx-CPvP-pack.zip .
       - name: Publish the jar as a direct download
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "build-${{ github.run_number }}" build/libs/*.jar --title "Errenx Client build ${{ github.run_number }}" --notes "Download the .jar below and put it in your mods folder."
+        run: gh release create "build-${{ github.run_number }}" build/libs/*.jar Errenx-CPvP-pack.zip --title "Errenx Client build ${{ github.run_number }}" --notes "Download the .jar below and put it in your mods folder."

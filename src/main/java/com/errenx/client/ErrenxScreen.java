@@ -50,7 +50,10 @@ public class ErrenxScreen extends Screen {
             list.add(new Option("No Hurt Shake", () -> c.noHurtCam, () -> c.noHurtCam = !c.noHurtCam));
             list.add(new Option("Low Fire", () -> c.lowFire, () -> c.lowFire = !c.lowFire));
             list.add(new Option("Watermark", () -> c.watermark, () -> c.watermark = !c.watermark));
+            list.add(new Option("Low Hands", () -> c.lowHands, () -> c.lowHands = !c.lowHands));
+            list.add(new Option("Less Explosions", () -> c.lessExplosions, () -> c.lessExplosions = !c.lessExplosions));
         } else if (tab == 2) {
+            list.add(new Option("CPvP Counter", () -> c.itemCounter, () -> c.itemCounter = !c.itemCounter));
             list.add(new Option("Keystrokes", () -> c.keystrokes, () -> c.keystrokes = !c.keystrokes));
             list.add(new Option("CPS", () -> c.cps, () -> c.cps = !c.cps));
             list.add(new Option("FPS", () -> c.fps, () -> c.fps = !c.fps));
