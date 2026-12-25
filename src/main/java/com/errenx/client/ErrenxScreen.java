@@ -59,6 +59,9 @@ public class ErrenxScreen extends Screen {
             list.add(new Option("Hit Splash", () -> c.hitSplash, () -> c.hitSplash = !c.hitSplash));
             list.add(new Option("Haze", () -> c.haze, () -> c.haze = !c.haze));
             list.add(new Option("Rainbow", () -> c.rainbow, () -> c.rainbow = !c.rainbow));
+            list.add(new Option("Sunset Sky", () -> c.sunsetSky, () -> c.sunsetSky = !c.sunsetSky));
+            list.add(new Option("Place Sparkle", () -> c.placeEffect, () -> c.placeEffect = !c.placeEffect));
+            list.add(new Option("Freelook (Alt)", () -> c.freelook, () -> c.freelook = !c.freelook));
         } else if (tab == 3) {
             list.add(new Option("CPvP Counter", () -> c.itemCounter, () -> c.itemCounter = !c.itemCounter));
             list.add(new Option("Keystrokes", () -> c.keystrokes, () -> c.keystrokes = !c.keystrokes));

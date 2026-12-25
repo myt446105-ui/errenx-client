@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
@@ -17,6 +18,7 @@ import net.minecraft.client.render.VertexRendering;
 import net.minecraft.client.render.entity.PlayerEntityRenderer;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.entity.EntityType;
+import net.minecraft.item.BlockItem;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
@@ -51,7 +53,24 @@ public class ErrenxClient implements ClientModInitializer {
         zoomKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.errenx.zoom", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_C, category));
 
+        Freelook.key = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.errenx.freelook", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_LEFT_ALT, category));
+
         ClientTickEvents.END_CLIENT_TICK.register(this::tick);
+
+        // A burst of sparkles where you place a block.
+        UseBlockCallback.EVENT.register((player, world, hand, hit) -> {
+            if (world.isClient() && config.placeEffect && !player.isSpectator()
+                    && player.getStackInHand(hand).getItem() instanceof BlockItem) {
+                BlockPos pos = hit.getBlockPos().offset(hit.getSide());
+                for (int i = 0; i < 16; i++) {
+                    world.addParticleClient(ParticleTypes.END_ROD,
+                            pos.getX() + (i & 1), pos.getY() + (i >> 1 & 1), pos.getZ() + (i >> 2 & 1),
+                            0.0, i < 8 ? 0.01 : 0.04, 0.0);
+                }
+            }
+            return ActionResult.PASS;
+        });
 
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
             if (type == EntityType.PLAYER && renderer instanceof PlayerEntityRenderer<?> player) {
@@ -94,6 +113,7 @@ public class ErrenxClient implements ClientModInitializer {
     private void tick(MinecraftClient mc) {
         PvpHud.tick(mc);
         Effects.tick(mc);
+        Freelook.tick(mc);
         while (menuKey.wasPressed()) {
             if (mc.currentScreen == null) mc.setScreen(new ErrenxScreen(menuKey));
         }

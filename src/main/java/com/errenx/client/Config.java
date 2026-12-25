@@ -48,6 +48,9 @@ public class Config {
     public boolean haze = false;
     public boolean rainbow = false;
     public boolean goldHat = false;
+    public boolean freelook = false;
+    public boolean sunsetSky = false;
+    public boolean placeEffect = true;
     public int theme = 0;
 
     public static final String[] WING_STYLES = {"Black+White", "White", "Black", "Theme", "Void"};

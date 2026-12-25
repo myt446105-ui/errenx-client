@@ -3,6 +3,9 @@
   "package": "com.errenx.client.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "CameraMixin",
+    "ClientWorldMixin",
+    "FreelookEntityMixin",
     "GameRendererMixin",
     "HeldItemRendererMixin",
     "ParticleManagerMixin",
