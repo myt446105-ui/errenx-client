@@ -211,7 +211,7 @@ public class MenuScreen extends Screen {
             if (action != null) {
                 action.run();
                 if (Modules.on("sounds")) {
-                    client.getSoundManager().play(PositionedSoundInstance.ui(SoundEvents.UI_BUTTON_CLICK, 1f));
+                    client.getSoundManager().play(PositionedSoundInstance.master(SoundEvents.UI_BUTTON_CLICK, 1f));
                 }
             }
             return true;
