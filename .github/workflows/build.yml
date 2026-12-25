@@ -1,5 +1,8 @@
-name: Build Errenx Client
-on: [push, workflow_dispatch]
+name: Build KyotoAO
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -14,13 +17,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.2.1
-      - run: gradle build
-      - name: Zip the resource pack
-        run: |
-          (cd resourcepack && zip -r ../Errenx-CPvP-pack.zip .)
-          (cd resourcepack-crimson && zip -r ../Errenx-Crimson-pack.zip .)
-          (cd resourcepack-ice && zip -r ../Errenx-Ice-pack.zip .)
+      - run: gradle build --stacktrace
       - name: Publish the jar as a direct download
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "build-${{ github.run_number }}" build/libs/*.jar Errenx-*-pack.zip --title "Errenx Client build ${{ github.run_number }}" --notes "Download the .jar below and put it in your mods folder."
+        run: gh release create "kyotoao-${{ github.run_number }}" build/libs/kyotoao-1.0.0.jar --title "KyotoAO build ${{ github.run_number }}" --notes "Download the .jar below and put it in your mods folder, with Fabric API."

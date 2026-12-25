@@ -1,17 +1,11 @@
 {
   "schemaVersion": 1,
-  "id": "errenx",
-  "version": "2.2.0",
-  "name": "Errenx Client",
-  "description": "Cosmetics and visuals for your own game.",
-  "authors": ["Errenx"],
+  "id": "kyotoao",
+  "version": "1.0.0",
+  "name": "KyotoAO",
+  "description": "KyotoAO client: HUD, visuals and cosmetics.",
   "environment": "client",
-  "entrypoints": { "client": ["com.errenx.client.ErrenxClient"] },
-  "mixins": ["errenx.mixins.json"],
-  "depends": {
-    "fabricloader": ">=0.18.1",
-    "minecraft": "~1.21.11",
-    "java": ">=21",
-    "fabric-api": "*"
-  }
+  "entrypoints": { "client": ["dev.kyotoao.KyotoAO"] },
+  "mixins": ["kyotoao.mixins.json"],
+  "depends": { "fabricloader": ">=0.18.1", "minecraft": "1.21.11", "java": ">=21", "fabric-api": "*" }
 }
