@@ -63,6 +63,9 @@ public class ErrenxScreen extends Screen {
             screen(list, 2, "Soft glowing blur", Items.GLOW_INK_SAC);
             screen(list, 3, "Neon cyber look", Items.REDSTONE);
             screen(list, 4, "Dreamy soft colors", Items.PINK_PETALS);
+            add(list, "Glass", "See-through body (yours, press F5)", Items.GLASS_PANE, () -> c.glass, () -> c.glass = !c.glass);
+            add(list, "Cloud Sky", "Rainbow clouds", Items.PHANTOM_MEMBRANE, () -> c.cloudSky, () -> c.cloudSky = !c.cloudSky);
+            add(list, "Name Tags", "Theme marks on player names", Items.OAK_SIGN, () -> c.nameTags, () -> c.nameTags = !c.nameTags);
             add(list, "Place Animation", "Growing box on placed blocks", Items.OBSIDIAN, () -> c.placeAnimation, () -> c.placeAnimation = !c.placeAnimation);
             add(list, "Mist", "Low fog puffs around you", Items.WHITE_WOOL, () -> c.mist, () -> c.mist = !c.mist);
             add(list, "Sword Slash", "Colored arc on swings", Items.NETHERITE_SWORD, () -> c.swordSlash, () -> c.swordSlash = !c.swordSlash);

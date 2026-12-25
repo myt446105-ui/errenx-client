@@ -53,6 +53,9 @@ public class Config {
     public boolean placeEffect = true;
     public boolean placeAnimation = true;
     public boolean mist = false;
+    public boolean glass = false;
+    public boolean cloudSky = false;
+    public boolean nameTags = true;
     public int screenEffect = 0;
     public boolean swordSlash = true;
     public int theme = 0;
