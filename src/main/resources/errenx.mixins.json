@@ -6,6 +6,7 @@
     "CameraMixin",
     "ClientWorldMixin",
     "FreelookEntityMixin",
+    "GameRendererAccessor",
     "GameRendererMixin",
     "HeldItemRendererMixin",
     "ParticleManagerMixin",

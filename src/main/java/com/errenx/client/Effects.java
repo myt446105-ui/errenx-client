@@ -1,12 +1,16 @@
 package com.errenx.client;
 
+import com.errenx.client.mixin.GameRendererAccessor;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.particle.DustParticleEffect;
 import net.minecraft.particle.ParticleTypes;
+import net.minecraft.util.Identifier;
 import net.minecraft.util.math.random.Random;
+
+import java.util.Locale;
 
 /** Purely decorative effects. They only add things to your own screen. */
 public final class Effects {
@@ -17,6 +21,7 @@ public final class Effects {
     public static void tick(MinecraftClient mc) {
         if (mc.player == null || mc.world == null || mc.isPaused()) return;
         Config c = ErrenxClient.config;
+        screenEffect(mc, c);
 
         if (c.ambience) {
             // a few glowing motes drifting around you
@@ -39,6 +44,19 @@ public final class Effects {
                             0.0, 0.03 + RANDOM.nextDouble() * 0.07, 0.0);
                 }
             }
+        }
+    }
+
+    /** Keeps the chosen shader on. The game drops it when you change perspective, so check every tick. */
+    private static void screenEffect(MinecraftClient mc, Config c) {
+        GameRendererAccessor renderer = (GameRendererAccessor) mc.gameRenderer;
+        Identifier current = renderer.errenx$getPostProcessorId();
+        int index = Math.floorMod(c.screenEffect, Config.SCREEN_EFFECTS.length);
+        if (index != 0) {
+            Identifier wanted = Identifier.of("errenx", Config.SCREEN_EFFECTS[index].toLowerCase(Locale.ROOT));
+            if (!wanted.equals(current)) renderer.errenx$setPostProcessor(wanted);
+        } else if (current != null && current.getNamespace().equals("errenx")) {
+            mc.gameRenderer.clearPostProcessor();
         }
     }
 

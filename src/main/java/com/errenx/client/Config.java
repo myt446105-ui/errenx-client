@@ -51,7 +51,10 @@ public class Config {
     public boolean freelook = false;
     public boolean sunsetSky = false;
     public boolean placeEffect = true;
+    public int screenEffect = 0;
     public int theme = 0;
+
+    public static final String[] SCREEN_EFFECTS = {"Off", "Chroma", "Bokeh", "Cyber", "Dream"};
 
     public static final String[] WING_STYLES = {"Black+White", "White", "Black", "Theme", "Void"};
 
