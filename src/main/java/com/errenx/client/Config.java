@@ -42,9 +42,15 @@ public class Config {
     public boolean clock = false;
     /** Saved HUD module offsets, by module name. */
     public java.util.Map<String, int[]> hud = new java.util.HashMap<>();
+    public boolean ambience = true;
+    public boolean afterglow = true;
+    public boolean hitSplash = true;
+    public boolean haze = false;
+    public boolean rainbow = false;
+    public boolean goldHat = false;
     public int theme = 0;
 
-    public static final String[] WING_STYLES = {"Black+White", "White", "Black", "Theme"};
+    public static final String[] WING_STYLES = {"Black+White", "White", "Black", "Theme", "Void"};
 
     public static final String[] THEME_NAMES = {"Purple", "Crimson", "Ice", "Emerald", "Gold"};
     private static final int[][] THEMES = {
@@ -57,7 +63,8 @@ public class Config {
 
     public static int lightOf(int i) { return THEMES[i][0]; }
     public static int darkOf(int i) { return THEMES[i][1]; }
-    public int light() { return THEMES[Math.floorMod(theme, THEMES.length)][0]; }
+    public int light() { return rainbow ? net.minecraft.util.math.MathHelper.hsvToRgb(
+            (System.currentTimeMillis() % 6000L) / 6000f, 0.7f, 1f) & 0xFFFFFF : THEMES[Math.floorMod(theme, THEMES.length)][0]; }
     public int dark() { return THEMES[Math.floorMod(theme, THEMES.length)][1]; }
 
     public static Config load() {

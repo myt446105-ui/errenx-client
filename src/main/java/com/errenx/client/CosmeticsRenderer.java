@@ -115,7 +115,11 @@ public class CosmeticsRenderer extends FeatureRenderer<PlayerEntityRenderState, 
             final int tip;
             int style = Math.floorMod(c.wingStyle, Config.WING_STYLES.length);
             boolean white = style == 1 || (style == 0 && side == 1);
-            if (style == 3) {
+            final boolean voidWings = style == 4;
+            if (voidWings) {
+                main = 0xFF0E0E14;
+                tip = 0xFF22222E;
+            } else if (style == 3) {
                 main = 0xFF000000 | c.dark();
                 tip = 0xFF000000 | c.light();
             } else {
@@ -126,9 +130,11 @@ public class CosmeticsRenderer extends FeatureRenderer<PlayerEntityRenderState, 
             getContextModel().body.applyTransform(m);
             m.translate(0.08f * side, 0.2f, 0.18f);
             m.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-flap * side));
+            if (voidWings) m.scale(1.45f, 1.45f, 1.0f);
+            final int covert = voidWings ? 0xFF6A1FD0 : main;
             submit(m, queue, (e, b) -> {
                 feathers(e, b, side, 12, 1.0f, 0f, main, tip);      // long flight feathers
-                feathers(e, b, side, 10, 0.55f, 0.012f, main, main); // short feathers on top
+                feathers(e, b, side, 10, 0.55f, 0.012f, covert, covert); // short feathers on top
             });
             m.pop();
         }
@@ -224,7 +230,7 @@ public class CosmeticsRenderer extends FeatureRenderer<PlayerEntityRenderState, 
     private void hat(MatrixStack m, OrderedRenderCommandQueue queue, Config c) {
         m.push();
         getContextModel().head.applyTransform(m);
-        submit(m, queue, (e, b) -> ring(e, b, 0.6f, 0f, -0.54f, -0.84f, 0xD0000000 | c.light()));
+        submit(m, queue, (e, b) -> ring(e, b, 0.6f, 0f, -0.54f, -0.84f, c.goldHat ? 0xF0FFC928 : 0xD0000000 | c.light()));
         m.pop();
     }
 
