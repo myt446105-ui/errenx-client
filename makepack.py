@@ -28,16 +28,6 @@ d.rectangle([0, 0, 15, 15], outline=(170, 70, 255, 255))
 for p in [(4,4),(5,5),(10,9),(11,10),(6,11)]: obsidian.putpixel(p, (70, 40, 105, 255))
 save(obsidian, 'assets/minecraft/textures/block/obsidian.png')
 
-# short swords: smaller blades take up less of the screen
-for name, blade in [('netherite_sword', (120,80,140,255)), ('diamond_sword', (80,235,225,255))]:
-    img = blank()
-    for i in range(6):
-        x, y = 7 + i, 9 - i
-        img.putpixel((x, y), blade); img.putpixel((x - 1, y), (20,20,28,255)); img.putpixel((x, y + 1), (240,240,250,255))
-    for p in [(4,8),(5,9),(6,10),(7,11),(8,12)]: img.putpixel(p, (255,190,60,255))
-    for p in [(5,11),(4,12),(3,13)]: img.putpixel(p, (90,55,30,255))
-    save(img, f'assets/minecraft/textures/item/{name}.png')
-
 # low fire: flames only in the bottom few pixels, 8 animation frames
 for n, phase in [('fire_0', 0.0), ('fire_1', 2.0)]:
     img = blank(16, 16 * 8)

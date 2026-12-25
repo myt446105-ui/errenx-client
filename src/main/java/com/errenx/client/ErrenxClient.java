@@ -44,6 +44,8 @@ public class ErrenxClient implements ClientModInitializer {
                 ResourceLoader.registerBuiltinPack(Identifier.of("errenx", pack[0]), mod,
                         Text.literal(pack[1]), PackActivationType.NORMAL);
             }
+            ResourceLoader.registerBuiltinPack(Identifier.of("errenx", "knife"), mod,
+                    Text.literal("Errenx Knife"), PackActivationType.DEFAULT_ENABLED);
         });
         AutoBuilder.register();
 

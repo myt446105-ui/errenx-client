@@ -2,7 +2,7 @@ plugins {
     id 'fabric-loom' version '1.14-SNAPSHOT'
 }
 
-version = '1.6.0'
+version = '1.7.0'
 group = 'com.errenx'
 base { archivesName = 'errenx-client' }
 
@@ -23,4 +23,5 @@ processResources {
     from('resourcepack') { into 'resourcepacks/purple' }
     from('resourcepack-crimson') { into 'resourcepacks/crimson' }
     from('resourcepack-ice') { into 'resourcepacks/ice' }
+    from('resourcepack-knife') { into 'resourcepacks/knife' }
 }
