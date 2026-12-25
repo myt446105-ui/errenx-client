@@ -56,6 +56,7 @@ public class Config {
     public boolean glass = false;
     public boolean cloudSky = false;
     public boolean nameTags = true;
+    public boolean knifeAnimation = true;
     public int screenEffect = 0;
     public boolean swordSlash = true;
     public int theme = 0;

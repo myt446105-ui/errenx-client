@@ -33,8 +33,27 @@ colors = {
     'wooden': ((150, 100, 55, 255), (220, 175, 110, 255)),
     'copper': ((225, 120, 70, 255), (255, 200, 165, 255)),
 }
+FRAMES = 12
+
+def animated(tip, glow):
+    """A vertical strip of frames: a shine runs up the blade and the tip pulses."""
+    strip = Image.new('RGBA', (16, 16 * FRAMES), (0, 0, 0, 0))
+    for f in range(FRAMES):
+        pulse = 1 - abs(f - FRAMES / 2) / (FRAMES / 2)  # 0 -> 1 -> 0
+        mixed = tuple(int(a + (b - a) * pulse) for a, b in zip(tip, glow))
+        img = knife(mixed, glow)
+        shine = 5 + f  # column the shine is on
+        for x in (shine, shine + 1):
+            for y in range(16):
+                if 5 <= x < 16 and img.getpixel((x, y))[3] and abs((x + y) - 15) <= 1:
+                    img.putpixel((x, y), glow)
+        strip.paste(img, (0, 16 * f))
+    return strip
+
 for name, (tip, glow) in colors.items():
-    knife(tip, glow).save(f'{tex}/{name}_sword.png')
+    animated(tip, glow).save(f'{tex}/{name}_sword.png')
+    json.dump({"animation": {"frametime": 2, "interpolate": True}},
+              open(f'{tex}/{name}_sword.png.mcmeta', 'w'))
 knife(*colors['netherite']).resize((64, 64), Image.NEAREST).save(f'{root}/pack.png')
 json.dump({"pack": {"description": "Errenx knife (all swords)", "min_format": [75, 0], "max_format": [75, 0]}},
           open(f'{root}/pack.mcmeta', 'w'), indent=2)

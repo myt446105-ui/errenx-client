@@ -68,6 +68,7 @@ public class ErrenxScreen extends Screen {
             add(list, "Name Tags", "Theme marks on player names", Items.OAK_SIGN, () -> c.nameTags, () -> c.nameTags = !c.nameTags);
             add(list, "Place Animation", "Growing box on placed blocks", Items.OBSIDIAN, () -> c.placeAnimation, () -> c.placeAnimation = !c.placeAnimation);
             add(list, "Mist", "Low fog puffs around you", Items.WHITE_WOOL, () -> c.mist, () -> c.mist = !c.mist);
+            add(list, "Knife Animation", "Spin, flip and sway your knife", Items.IRON_SWORD, () -> c.knifeAnimation, () -> c.knifeAnimation = !c.knifeAnimation);
             add(list, "Sword Slash", "Colored arc on swings", Items.NETHERITE_SWORD, () -> c.swordSlash, () -> c.swordSlash = !c.swordSlash);
             add(list, "Ambience", "Glowing motes in the air", Items.END_ROD, () -> c.ambience, () -> c.ambience = !c.ambience);
             add(list, "Afterglow", "Light burst on defeats", Items.TOTEM_OF_UNDYING, () -> c.afterglow, () -> c.afterglow = !c.afterglow);

@@ -1,6 +1,7 @@
 package com.errenx.client.mixin;
 
 import com.errenx.client.ErrenxClient;
+import com.errenx.client.KnifeAnimation;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
 import net.minecraft.client.render.command.OrderedRenderCommandQueue;
 import net.minecraft.client.render.item.HeldItemRenderer;
@@ -21,6 +22,9 @@ public class HeldItemRendererMixin {
                               OrderedRenderCommandQueue queue, int light, CallbackInfo ci) {
         matrices.push();
         if (ErrenxClient.config.lowHands) matrices.translate(0.0f, -0.14f, -0.16f);
+        if (ErrenxClient.config.knifeAnimation && hand == Hand.MAIN_HAND) {
+            KnifeAnimation.apply(player, item, swingProgress, matrices);
+        }
     }
 
     @Inject(method = "renderFirstPersonItem", at = @At("RETURN"))
