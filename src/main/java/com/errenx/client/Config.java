@@ -51,6 +51,8 @@ public class Config {
     public boolean freelook = false;
     public boolean sunsetSky = false;
     public boolean placeEffect = true;
+    public boolean placeAnimation = true;
+    public boolean mist = false;
     public int screenEffect = 0;
     public boolean swordSlash = true;
     public int theme = 0;

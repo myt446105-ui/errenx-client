@@ -30,6 +30,12 @@ public final class Effects {
             slash(mc);
         }
 
+        if (c.mist) {
+            double x = mc.player.getX() + (RANDOM.nextDouble() - 0.5) * 24;
+            double z = mc.player.getZ() + (RANDOM.nextDouble() - 0.5) * 24;
+            mc.world.addParticleClient(ParticleTypes.CLOUD, x, mc.player.getY() + 0.1, z, 0.005, 0.0, 0.005);
+        }
+
         if (c.ambience) {
             // a few glowing motes drifting around you
             for (int i = 0; i < 2; i++) {

@@ -65,11 +65,12 @@ public class ErrenxClient implements ClientModInitializer {
 
         // A burst of sparkles where you place a block.
         UseBlockCallback.EVENT.register((player, world, hand, hit) -> {
-            if (world.isClient() && config.placeEffect && !player.isSpectator()
+            if (world.isClient() && !player.isSpectator()
                     && (player.getStackInHand(hand).getItem() instanceof BlockItem
                     || player.getStackInHand(hand).isOf(Items.END_CRYSTAL))) {
                 BlockPos pos = hit.getBlockPos().offset(hit.getSide());
-                for (int i = 0; i < 16; i++) {
+                PlaceAnimation.add(pos);
+                for (int i = 0; config.placeEffect && i < 16; i++) {
                     world.addParticleClient(ParticleTypes.END_ROD,
                             pos.getX() + (i & 1), pos.getY() + (i >> 1 & 1), pos.getZ() + (i >> 2 & 1),
                             0.0, i < 8 ? 0.01 : 0.04, 0.0);
@@ -104,6 +105,8 @@ public class ErrenxClient implements ClientModInitializer {
             }
             return ActionResult.PASS;
         });
+
+        WorldRenderEvents.AFTER_ENTITIES.register(PlaceAnimation::render);
 
         WorldRenderEvents.BEFORE_BLOCK_OUTLINE.register((context, outline) -> {
             if (!config.blockOutline) return true;
