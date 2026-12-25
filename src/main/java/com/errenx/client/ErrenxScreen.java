@@ -57,6 +57,7 @@ public class ErrenxScreen extends Screen {
             list.add(new Option("Screen: " + Config.SCREEN_EFFECTS[Math.floorMod(c.screenEffect, Config.SCREEN_EFFECTS.length)],
                     () -> c.screenEffect != 0,
                     () -> c.screenEffect = Math.floorMod(c.screenEffect + 1, Config.SCREEN_EFFECTS.length)));
+            list.add(new Option("Sword Slash", () -> c.swordSlash, () -> c.swordSlash = !c.swordSlash));
             list.add(new Option("Ambience", () -> c.ambience, () -> c.ambience = !c.ambience));
             list.add(new Option("Afterglow", () -> c.afterglow, () -> c.afterglow = !c.afterglow));
             list.add(new Option("Hit Splash", () -> c.hitSplash, () -> c.hitSplash = !c.hitSplash));

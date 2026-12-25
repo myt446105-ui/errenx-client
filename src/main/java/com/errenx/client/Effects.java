@@ -7,7 +7,9 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.particle.DustParticleEffect;
 import net.minecraft.particle.ParticleTypes;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.math.random.Random;
 
 import java.util.Locale;
@@ -22,6 +24,11 @@ public final class Effects {
         if (mc.player == null || mc.world == null || mc.isPaused()) return;
         Config c = ErrenxClient.config;
         screenEffect(mc, c);
+
+        if (c.swordSlash && mc.player.handSwinging && mc.player.handSwingTicks == 1
+                && mc.player.getMainHandStack().isIn(ItemTags.SWORDS)) {
+            slash(mc);
+        }
 
         if (c.ambience) {
             // a few glowing motes drifting around you
@@ -57,6 +64,19 @@ public final class Effects {
             if (!wanted.equals(current)) renderer.errenx$setPostProcessor(wanted);
         } else if (current != null && current.getNamespace().equals("errenx")) {
             mc.gameRenderer.clearPostProcessor();
+        }
+    }
+
+    /** A short arc of theme-colored dust in front of you. */
+    private static void slash(MinecraftClient mc) {
+        DustParticleEffect dust = new DustParticleEffect(ErrenxClient.config.light(), 0.6f);
+        float yaw = mc.player.getYaw();
+        Vec3d eye = mc.player.getEyePos();
+        for (int i = 0; i <= 18; i++) {
+            double angle = Math.toRadians(yaw - 55 + i * 110 / 18.0);
+            double y = eye.y - 0.25 - i * 0.025;
+            mc.world.addParticleClient(dust, eye.x - Math.sin(angle) * 1.9, y, eye.z + Math.cos(angle) * 1.9,
+                    0.0, 0.0, 0.0);
         }
     }
 

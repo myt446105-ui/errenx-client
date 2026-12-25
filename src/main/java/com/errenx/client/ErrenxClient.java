@@ -19,6 +19,7 @@ import net.minecraft.client.render.entity.PlayerEntityRenderer;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.entity.EntityType;
 import net.minecraft.item.BlockItem;
+import net.minecraft.item.Items;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
@@ -46,6 +47,8 @@ public class ErrenxClient implements ClientModInitializer {
             }
             ResourceLoader.registerBuiltinPack(Identifier.of("errenx", "knife"), mod,
                     Text.literal("Errenx Knife"), PackActivationType.DEFAULT_ENABLED);
+            ResourceLoader.registerBuiltinPack(Identifier.of("errenx", "crystals"), mod,
+                    Text.literal("Errenx Crystals"), PackActivationType.DEFAULT_ENABLED);
         });
         AutoBuilder.register();
 
@@ -63,7 +66,8 @@ public class ErrenxClient implements ClientModInitializer {
         // A burst of sparkles where you place a block.
         UseBlockCallback.EVENT.register((player, world, hand, hit) -> {
             if (world.isClient() && config.placeEffect && !player.isSpectator()
-                    && player.getStackInHand(hand).getItem() instanceof BlockItem) {
+                    && (player.getStackInHand(hand).getItem() instanceof BlockItem
+                    || player.getStackInHand(hand).isOf(Items.END_CRYSTAL))) {
                 BlockPos pos = hit.getBlockPos().offset(hit.getSide());
                 for (int i = 0; i < 16; i++) {
                     world.addParticleClient(ParticleTypes.END_ROD,

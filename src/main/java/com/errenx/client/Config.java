@@ -52,6 +52,7 @@ public class Config {
     public boolean sunsetSky = false;
     public boolean placeEffect = true;
     public int screenEffect = 0;
+    public boolean swordSlash = true;
     public int theme = 0;
 
     public static final String[] SCREEN_EFFECTS = {"Off", "Chroma", "Bokeh", "Cyber", "Dream"};
